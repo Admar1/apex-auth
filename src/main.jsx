@@ -1,15 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { supabase, isConfigured } from './supabase'
 import Welcome from './pages/Welcome'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import { ForgotPassword, ResetPassword } from './pages/Password'
 import Dashboard from './pages/Dashboard'
+import PortalLayout from './portal/PortalLayout'
+import ComingSoon from './portal/ComingSoon'
 import './styles.css'
 
+const PORTAL_PATHS = ['/dashboard', '/application', '/documents', '/offer', '/payment', '/support']
+
 function App() {
+  const { pathname } = useLocation()
   const [session, setSession] = useState(undefined) // undefined = still loading
 
   useEffect(() => {
@@ -22,6 +27,24 @@ function App() {
 
   const guestOnly = (page) => (session ? <Navigate to="/dashboard" replace /> : page)
 
+  const portal = session ? <PortalLayout session={session} /> : <Navigate to="/login" replace />
+  const inPortal = PORTAL_PATHS.includes(pathname)
+
+  if (inPortal) {
+    return (
+      <Routes>
+        <Route element={portal}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/application" element={<ComingSoon title="Application" />} />
+          <Route path="/documents" element={<ComingSoon title="Documents" />} />
+          <Route path="/offer" element={<ComingSoon title="Offer" />} />
+          <Route path="/payment" element={<ComingSoon title="Payment" />} />
+          <Route path="/support" element={<ComingSoon title="Support & FAQ" />} />
+        </Route>
+      </Routes>
+    )
+  }
+
   return (
     <main>
       {!isConfigured && (
@@ -33,10 +56,6 @@ function App() {
         <Route path="/register" element={guestOnly(<Register />)} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword session={session} />} />
-        <Route
-          path="/dashboard"
-          element={session ? <Dashboard session={session} /> : <Navigate to="/login" replace />}
-        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <footer>© {new Date().getFullYear()} Apex University. All rights reserved.</footer>
