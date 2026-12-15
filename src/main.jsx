@@ -9,6 +9,7 @@ import { ForgotPassword, ResetPassword } from './pages/Password'
 import Dashboard from './pages/Dashboard'
 import PortalLayout from './portal/PortalLayout'
 import Documents from './pages/Documents'
+import Application from './pages/Application'
 import ComingSoon from './portal/ComingSoon'
 import './styles.css'
 
@@ -36,7 +37,7 @@ function App() {
       <Routes>
         <Route element={portal}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/application" element={<ComingSoon title="Application" />} />
+          <Route path="/application" element={<Application />} />
           <Route path="/documents" element={<Documents />} />
           <Route path="/offer" element={<ComingSoon title="Offer" />} />
           <Route path="/payment" element={<ComingSoon title="Payment" />} />

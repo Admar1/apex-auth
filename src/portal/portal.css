@@ -86,3 +86,55 @@
 .link { position: relative; background: none; border: 0; padding: 6px 8px; font: inherit; font-size: .9rem; font-weight: 500; color: #0037b0; cursor: pointer; flex-direction: row; }
 .muted-link { color: #434655; }
 .panel-foot { display: flex; justify-content: flex-end; border-top: 1px solid #e6e9f0; margin-top: 24px; padding-top: 24px; }
+
+/* Application form */
+button.primary { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.primary:disabled { background: #8e99ac; cursor: not-allowed; }
+.outline { background: #fff; color: #0b1c30; border: 1px solid #d5dce6; border-radius: 6px; padding: 11px 20px; font: inherit; font-weight: 500; cursor: pointer; }
+.outline.small { padding: 6px 14px; font-size: .88rem; }
+.outline:disabled { opacity: .6; cursor: not-allowed; }
+.text-link { background: none; border: 0; padding: 0; font: inherit; color: #0037b0; text-decoration: underline; cursor: pointer; }
+.hint { color: #565e74; font-size: .82rem; margin: 6px 0 0; }
+.wsteps { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0 0 20px; padding: 22px 16px; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgb(11 28 48 / .06); }
+.wsteps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: .85rem; color: #6b7280; }
+.wsteps li:not(:last-child)::after { content: ''; position: absolute; top: 15px; left: calc(50% + 22px); right: calc(-50% + 22px); height: 2px; background: #dce6f5; }
+.wsteps .dot { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #eef2f8; font-weight: 700; font-size: .85rem; }
+.wsteps .done .dot, .wsteps .active .dot { background: #12296b; color: #fff; }
+.wsteps .active .dot { box-shadow: 0 0 0 4px #dce6ff; }
+.wsteps .active b { color: #12296b; }
+.wsteps li b { font-weight: 500; }
+.wsteps .active b { font-weight: 700; }
+.wizard { display: flex; flex-direction: column; gap: 16px; padding-bottom: 0; overflow: hidden; }
+.wizard .grid { gap: 16px; }
+.wizard input[readonly] { background: #f6f8fb; color: #3b4254; }
+.wfoot { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin: 8px -30px 0; padding: 20px 30px; background: #fafbff; border-top: 1px solid #e6e9f0; }
+.wfoot .stepof { margin-left: auto; color: #565e74; font-size: .85rem; }
+.docrow { display: flex; flex-direction: column; gap: 4px; }
+.file.empty { background: #f6f8fb; }
+.review { display: grid; grid-template-columns: auto 1fr; margin: 0; }
+.review dt, .review dd { padding: 14px 0; border-bottom: 1px solid #e6e9f0; margin: 0; }
+.review dd { text-align: right; color: #3b4254; }
+.fee { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fafbff; border: 1px solid #e6e9f0; border-radius: 8px; padding: 18px 22px; }
+.fee p { margin: 2px 0 0; }
+.overlay { position: fixed; inset: 0; background: rgb(15 23 42 / .5); display: grid; place-items: center; padding: 16px; z-index: 20; }
+.modal { position: relative; background: #fff; border-radius: 10px; padding: 26px; width: min(480px, 100%); display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 50px rgb(15 23 42 / .3); }
+.modal h3 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.1rem; }
+.modal .soft { margin: 0; }
+.modal .x { position: absolute; top: 12px; right: 14px; background: none; border: 0; font-size: 1.5rem; line-height: 1; color: #565e74; cursor: pointer; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.file-icon.small { width: 34px; height: 34px; }
+.current { display: flex; align-items: center; gap: 10px; background: #eff4ff; border: 1px solid #dce6ff; border-radius: 6px; padding: 10px 12px; font-weight: 400; }
+.current small { margin-left: auto; color: #565e74; }
+@media (max-width: 760px) {
+  .wsteps { padding: 16px 8px; }
+  .wsteps li b { display: none; }
+  .wsteps .active b { display: block; position: absolute; top: 44px; left: 50%; transform: translateX(-50%); width: 110px; font-size: .75rem; }
+  .wsteps { padding-bottom: 46px; }
+  .wsteps li:not(:last-child)::after { left: calc(50% + 20px); right: calc(-50% + 20px); }
+  .wfoot { margin: 8px -18px 0; padding: 16px 18px; }
+  .wfoot .stepof { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .wsteps .active:first-child b { left: 0; transform: none; text-align: left; }
+  .wsteps .active:last-child b { left: auto; right: 0; transform: none; text-align: right; }
+}

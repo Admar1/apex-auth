@@ -45,7 +45,7 @@ export default function PortalLayout({ session }) {
         ))}
         <NavLink to="/support" className="support"><Icon name="help" /> Support &amp; FAQ</NavLink>
       </nav>
-      <div className="content"><Outlet context={{ userId: session.user.id }} /></div>
+      <div className="content"><Outlet context={{ userId: session.user.id, email: session.user.email }} /></div>
     </div>
   )
 }
