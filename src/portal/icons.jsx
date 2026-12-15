@@ -6,6 +6,7 @@ const PATHS = {
   payment: 'M3 6h18v12H3zM12 9a3 3 0 100 6 3 3 0 000-6z',
   help: 'M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9.5a2.5 2.5 0 113.5 2.3c-.7.4-1 1-1 1.7M12 17h.01',
   message: 'M4 4h16v13H8l-4 4z',
+  upload: 'M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 13l3-3 3 3',
   bell: 'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4',
 }
 
