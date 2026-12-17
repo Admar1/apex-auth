@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import Icon from './icons'
@@ -14,6 +14,16 @@ const LINKS = [
 
 export default function PortalLayout({ session }) {
   const [profile, setProfile] = useState(null)
+  const [unread, setUnread] = useState(0)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const count = () => supabase.from('messages').select('id', { count: 'exact', head: true }).is('read_at', null)
+      .then(({ count: c }) => setUnread(c ?? 0))
+    count()
+    window.addEventListener('apex-messages-changed', count)
+    return () => window.removeEventListener('apex-messages-changed', count)
+  }, [pathname])
 
   useEffect(() => {
     supabase.from('profiles').select('first_name, last_name').eq('id', session.user.id).maybeSingle()
@@ -32,7 +42,7 @@ export default function PortalLayout({ session }) {
           <span className="pill">Applicant Portal</span>
         </div>
         <div className="actions">
-          <button className="ghost" type="button"><Icon name="bell" /> <span>Notifications</span></button>
+          <Link className="ghost" to="/notifications" aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}><Icon name="bell" /> <span>Notifications</span>{unread > 0 && <b className="count" aria-hidden="true">{unread}</b>}</Link>
           <details className="user">
             <summary className="ghost"><span className="avatar">{initials}</span><span>{name}</span> ▾</summary>
             <button type="button" onClick={() => supabase.auth.signOut()}>Log out</button>

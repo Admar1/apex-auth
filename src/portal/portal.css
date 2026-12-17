@@ -188,3 +188,21 @@ aside .outline { display: inline-block; text-decoration: none; }
   .portal { display: block; }
 }
 .portal h2 .badge { font-family: 'Public Sans', system-ui, sans-serif; }
+
+/* Support and notifications */
+a.ghost { text-decoration: none; color: inherit; }
+.count { background: #0037b0; color: #fff; border-radius: 999px; padding: 1px 7px; font-size: .72rem; }
+.notice { display: flex; gap: 14px; align-items: flex-start; padding: 16px 12px; border-radius: 6px; }
+.notice + .notice { border-top: 1px solid #e6e9f0; }
+.notice.unread { background: #f2f6ff; }
+.notice p { margin: 2px 0; }
+.search, .ask input, .ask textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 11px 12px; border: 1px solid #d5dce6; border-radius: 6px; background: #fff; margin: 4px 0 0; }
+.search { margin: 14px 0; }
+.ask { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.ask label { display: flex; flex-direction: column; font-size: .9rem; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.chip { font: inherit; font-size: .85rem; padding: 6px 14px; border: 1px solid #d5dce6; border-radius: 999px; background: #fff; cursor: pointer; }
+.chip.on { background: #0037b0; color: #fff; border-color: #0037b0; }
+.faq { border-top: 1px solid #e6e9f0; padding: 14px 0; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq p { margin: 8px 0 0; }
