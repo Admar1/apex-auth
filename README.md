@@ -18,3 +18,5 @@ Supabase's built-in email sender is for testing only and is tightly rate limited
 - Login uses email. Username login would need extra server code.
 - ID numbers and addresses are personal information under POPIA. Use made-up data while testing.
   The sign-up details are also kept in the auth user's metadata; review that before going live.
+
+Yes
