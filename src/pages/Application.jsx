@@ -3,6 +3,7 @@ import { Link, useNavigate, useOutletContext } from 'react-router-dom'
 import { supabase } from '../supabase'
 import Icon from '../portal/icons'
 import { REQUIRED, fileSize, useDocuments } from '../portal/docs'
+import Modal from '../portal/Modal'
 
 const STEPS = ['Personal details', 'Program & intake', 'Academic history', 'Documents', 'Review and submit']
 
@@ -21,23 +22,6 @@ const YEAR = new Date().getFullYear()
 const dateText = (d) => d
   ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
   : ''
-
-function Modal({ title, icon, onClose, children }) {
-  useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
-  return (
-    <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button type="button" className="x" aria-label="Close" onClick={onClose}>×</button>
-        <h3 id="modal-title"><span className="file-icon small">{icon}</span>{title}</h3>
-        {children}
-      </div>
-    </div>
-  )
-}
 
 function DocModal({ doc, existing, error, onClose, onSubmit }) {
   const [file, setFile] = useState(null)

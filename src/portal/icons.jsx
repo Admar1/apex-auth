@@ -8,6 +8,12 @@ const PATHS = {
   message: 'M4 4h16v13H8l-4 4z',
   upload: 'M6 3h8l4 4v14H6zM14 3v4h4M12 18v-7M9 13l3-3 3 3',
   warning: 'M12 3l10 18H2zM12 10v5M12 18h.01',
+  download: 'M12 4v11M7 11l5 5 5-5M5 20h14',
+  check: 'M5 12l5 5 9-10',
+  'circle-check': 'M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6',
+  'arrow-left': 'M19 12H5M11 6l-6 6 6 6',
+  printer: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',
+  bank: 'M3 9l9-5 9 5M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18',
   bell: 'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4',
 }
 

@@ -10,6 +10,8 @@ import Dashboard from './pages/Dashboard'
 import PortalLayout from './portal/PortalLayout'
 import Documents from './pages/Documents'
 import Application from './pages/Application'
+import Offer from './pages/Offer'
+import Payment from './pages/Payment'
 import ComingSoon from './portal/ComingSoon'
 import './styles.css'
 
@@ -39,8 +41,8 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/application" element={<Application />} />
           <Route path="/documents" element={<Documents />} />
-          <Route path="/offer" element={<ComingSoon title="Offer" />} />
-          <Route path="/payment" element={<ComingSoon title="Payment" />} />
+          <Route path="/offer" element={<Offer />} />
+          <Route path="/payment" element={<Payment />} />
           <Route path="/support" element={<ComingSoon title="Support & FAQ" />} />
         </Route>
       </Routes>
